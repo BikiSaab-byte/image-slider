@@ -1,0 +1,43 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; background: #f4f4f4; text-align: center; }
+main { width: min(92%, 800px); margin: 2rem auto; }
+h1 { margin-bottom: 1rem; font-size: clamp(1.4rem, 4vw, 2rem); }
+.slider { width: 100%; }
+.viewport { position: relative; overflow: hidden; border-radius: 10px; }
+.track {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  will-change: transform;
+}
+.track img {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  cursor: pointer;
+}
+.prev { left: 10px; }
+.next { right: 10px; }
+.dots { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+.dot {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: #bbb;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+.dot.active { background: #c8102e; transform: scale(1.3); }
